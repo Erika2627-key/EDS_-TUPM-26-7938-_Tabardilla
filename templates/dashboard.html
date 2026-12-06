@@ -1,0 +1,158 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<h2>AIP-04 Research Dashboard</h2>
+<p><strong>Project:</strong> Token Generation Decay</p>
+<p><strong>Topic ID:</strong> AIP-04</p>
+<p><strong>Dataset:</strong> LLM Speed Runs 2026</p>
+<p><strong>Total Records:</strong> {{ total_records }}</p>
+
+
+<hr>
+
+<h3>Data Cleaning Summary</h3>
+
+<ul>
+    <li>Original dataset records: 803</li>
+    <li>Cleaned dataset records: {{ total_records }}</li>
+    <li>Missing categorical values: Replaced with "Unknown"</li>
+    <li>Invalid decoding speeds: Removed if less than or equal to zero</li>
+    <li>Invalid output token records: Removed if less than or equal to zero</li>
+    <li>Date column: Converted to datetime format</li>
+</ul>
+
+<p>
+    The dataset was cleaned and standardized before statistical
+    analysis to improve data consistency and reliability.
+</p>
+
+<h3>Dataset Preview</h3>
+
+<hr>
+
+<h3>Overall Statistics</h3>
+<p>Statistical summary of the cleaned dataset.</p>
+
+<table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+        <tr>
+            <th>Variable</th>
+            <th>Count</th>
+            <th>Mean</th>
+            <th>Median</th>
+            <th>Standard Deviation</th>
+            <th>Variance</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in statistics %}
+        <tr>
+            <td>{{ item.Variable }}</td>
+            <td>{{ item.Count }}</td>
+            <td>{{ "%.2f"|format(item.Mean) }}</td>
+            <td>{{ "%.2f"|format(item.Median) }}</td>
+            <td>{{ "%.2f"|format(item['Standard Deviation']) }}</td>
+            <td>{{ "%.2f"|format(item.Variance) }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<hr>
+
+<h3>Research Findings and Interpretation</h3>
+
+<h4>1. Decoding Speed</h4>
+<p>
+The dataset contains 803 valid records for decoding speed.
+The average decoding speed is approximately 100.80 tokens per second,
+while the median is 71.91 tokens per second.
+This indicates that the distribution has higher values pulling
+the mean above the median.
+</p>
+
+<h4>2. Prefill Performance</h4>
+<p>
+The average prefill speed is approximately 3440.59 tokens per second.
+However, only 483 records contain available prefill speed measurements.
+</p>
+
+<h4>3. Time to First Token</h4>
+<p>
+The average Time to First Token (TTFT) is approximately 1575.04 milliseconds.
+Only 656 records contain available TTFT measurements.
+The large difference between the mean and median suggests substantial
+variation among recorded response times.
+</p>
+
+<h4>4. Output Tokens</h4>
+<p>
+The average output length is approximately 483.82 tokens,
+while the median is 256 tokens.
+This shows that some longer outputs increase the average.
+</p>
+
+<h4>Research Limitation</h4>
+<p>
+The dataset provides aggregate performance measurements.
+It does not contain individual token timestamps or token-position
+latencies. Therefore, it cannot directly establish token-by-token
+generation decay.
+</p>
+
+<p>Below is a preview of the cleaned dataset used in the analysis.</p>
+
+<table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+        <tr>
+            <th>Model</th>
+            <th>Hardware</th>
+            <th>Workload</th>
+            <th>Decode TPS</th>
+            <th>Output Tokens</th>
+        </tr>
+    </thead>
+    <tbody>
+        
+{% for row in preview %}
+<tr>
+    <td>{{ row.model }}</td>
+    <td>{{ row.hardware }}</td>
+    <td>{{ row.workload }}</td>
+    <td>{{ "%.2f"|format(row.decode_tps) }}</td>
+    <td>{{ row.output_tokens }}</td>
+</tr>
+{% else %}
+<tr>
+    <td colspan="5">No dataset records available.</td>
+</tr>
+{% endfor %}
+
+    </tbody>
+</table>
+
+<hr>
+
+<h3>Static Data Visualizations</h3>
+
+<h4>1. Decoding Speed by Workload</h4>
+<img src="{{ url_for('static', filename='images/graph1_workload.png') }}" width="700">
+
+<h4>2. Average Decoding Speed by Hardware</h4>
+<img src="{{ url_for('static', filename='images/graph2_hardware.png') }}" width="700">
+
+<h4>3. Output Tokens vs. Decoding Speed</h4>
+<img src="{{ url_for('static', filename='images/graph3_output_tokens.png') }}" width="700">
+
+<hr>
+
+<h3>Interactive Data Animations</h3>
+
+<h4>1. Decoding Speed Across Recorded Dates</h4>
+<iframe src="{{ url_for('static', filename='animations/animation1_date.html') }}" width="100%" height="550"></iframe>
+
+<h4>2. Average Decoding Speed by Workload Over Time</h4>
+<iframe src="{{ url_for('static', filename='animations/animation2_workload.html') }}" width="100%" height="550"></iframe>
+
+{% endblock %}

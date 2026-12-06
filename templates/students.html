@@ -1,0 +1,58 @@
+
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Student Management</h2>
+
+{% if current_user.role == 'admin' %}
+<h3>Add Student</h3>
+
+<form method="POST" action="{{ url_for('add_student') }}">
+    <input type="text" name="name" placeholder="Full Name" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <button type="submit">Add Student</button>
+</form>
+{% else %}
+<p>You have view-only access.</p>
+{% endif %}
+
+<hr>
+
+<h3>Student Records</h3>
+
+{% if students %}
+<table border="1" cellpadding="8">
+    <tr>
+        <th>ID</th>
+        <th>Full Name</th>
+        <th>Email</th>
+        {% if current_user.role == 'admin' %}
+        <th>Action</th>
+        {% endif %}
+    </tr>
+
+    {% for student in students %}
+    <tr>
+        <td>{{ student.id }}</td>
+        <td>{{ student.full_name }}</td>
+        <td>{{ student.email }}</td>
+
+        {% if current_user.role == 'admin' %}
+        <td>
+            <a href="{{ url_for('delete_student', id=student.id) }}"
+               onclick="return confirm('Delete this student?')">
+                Delete
+            </a>
+        </td>
+        {% endif %}
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No student records found.</p>
+{% endif %}
+
+<br>
+<a href="{{ url_for('profile') }}">My Profile</a>
+
+{% endblock %}

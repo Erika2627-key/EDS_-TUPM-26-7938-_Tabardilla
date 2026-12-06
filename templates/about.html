@@ -1,0 +1,54 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<h2>About the Research</h2>
+
+<p>
+    This project, titled <strong>AIP-04: Token Generation Decay</strong>,
+    examines language model inference performance using recorded
+    benchmark measurements.
+</p>
+
+<h3>Research Objectives</h3>
+<ul>
+    <li>Analyze decoding speed across different workloads and hardware.</li>
+    <li>Examine prefill speed and Time to First Token.</li>
+    <li>Explore the relationship between output length and decoding speed.</li>
+    <li>Present results through statistical analysis and visualizations.</li>
+</ul>
+
+<h3>Dataset</h3>
+<p>
+    The study uses the LLM Speed Runs 2026 dataset containing
+    803 cleaned records.
+</p>
+
+<h3>Methodology</h3>
+<ol>
+    <li>Load the original CSV dataset.</li>
+    <li>Inspect and clean missing or invalid values.</li>
+    <li>Standardize the data for analysis.</li>
+    <li>Calculate descriptive statistics using Pandas and NumPy.</li>
+    <li>Group and compare performance measurements.</li>
+    <li>Create static graphs and interactive animations.</li>
+    <li>Present the findings through the Flask dashboard.</li>
+</ol>
+
+<h3>Tools and Technologies</h3>
+<ul>
+    <li>Python</li>
+    <li>Flask and Jinja2</li>
+    <li>Pandas and NumPy</li>
+    <li>Matplotlib and Plotly</li>
+    <li>SQLite</li>
+</ul>
+
+<h3>Research Limitation</h3>
+<p>
+    The dataset contains aggregate performance measurements,
+    not individual token timestamps. Therefore, token-by-token
+    generation decay cannot be directly measured using this dataset.
+</p>
+
+{% endblock %}
