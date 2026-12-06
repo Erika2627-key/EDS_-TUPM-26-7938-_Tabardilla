@@ -1,15 +1,154 @@
-{% extends 'base.html' %}
+
+{% extends "base.html" %}
+
+{% block title %}Sign In | AI Research Portal{% endblock %}
+
 {% block content %}
-<h2>Login</h2>
 
-<form method="POST">
-    {{ form.hidden_tag() }}
-    {{ form.email.label }}
-    {{ form.email(placeholder="Enter your email") }}<br>
+<style>
+    .auth-wrapper {
+        max-width: 460px;
+        margin: 45px auto;
+    }
 
-    {{ form.password.label }}
-    {{ form.password(placeholder="Enter your password") }}<br>
+    .auth-card {
+        background: white;
+        border: 1px solid #e5eaf2;
+        border-radius: 16px;
+        padding: 35px;
+        box-shadow: 0 8px 28px rgba(30, 55, 90, 0.07);
+    }
 
-    {{ form.submit() }}
-</form>
+    .auth-heading {
+        text-align: center;
+        margin-bottom: 28px;
+    }
+
+    .auth-icon {
+        width: 58px;
+        height: 58px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #edf4ff;
+        color: #2563eb;
+        border-radius: 15px;
+        font-size: 27px;
+        margin: 0 auto 16px;
+    }
+
+    .auth-heading h2 {
+        margin-bottom: 8px;
+    }
+
+    .auth-heading p {
+        font-size: 14px;
+        color: #64748b;
+    }
+
+    .auth-form p {
+        margin-bottom: 17px;
+    }
+
+    .auth-form label {
+        display: block;
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 7px;
+    }
+
+    .auth-form input:not([type="hidden"]) {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #d7dfeb;
+        border-radius: 8px;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+
+    .auth-form input:focus {
+        outline: none;
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .auth-form input[type="submit"] {
+        width: 100%;
+        margin-top: 10px;
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 13px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .auth-form input[type="submit"]:hover {
+        background: #1d4ed8;
+    }
+
+    .auth-footer {
+        text-align: center;
+        margin-top: 23px;
+        font-size: 14px;
+        color: #64748b;
+    }
+
+    .auth-footer a {
+        color: #2563eb;
+        font-weight: 600;
+        text-decoration: none;
+    }
+</style>
+
+<div class="auth-wrapper">
+
+    <div class="auth-card">
+
+        <div class="auth-heading">
+
+            <div class="auth-icon">🔐</div>
+
+            <h2>Welcome Back</h2>
+
+            <p>Sign in to access the AI Research Portal.</p>
+
+        </div>
+
+        <form method="POST" class="auth-form">
+
+            {{ form.hidden_tag() }}
+
+            <p>
+                {{ form.email.label }}
+                {{ form.email(placeholder="Enter your email") }}
+
+                {% for error in form.email.errors %}
+                    <small style="color: #dc2626;">{{ error }}</small>
+                {% endfor %}
+            </p>
+
+            <p>
+                {{ form.password.label }}
+                {{ form.password(placeholder="Enter your password") }}
+
+                {% for error in form.password.errors %}
+                    <small style="color: #dc2626;">{{ error }}</small>
+                {% endfor %}
+            </p>
+
+            {{ form.submit(value="Sign In") }}
+
+        </form>
+
+        <div class="auth-footer">
+            Don't have an account?
+            <a href="{{ url_for('register') }}">Create one</a>
+        </div>
+
+    </div>
+
+</div>
+
 {% endblock %}

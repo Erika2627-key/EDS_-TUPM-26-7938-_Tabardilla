@@ -1,37 +1,189 @@
 
-{% extends 'base.html' %}
+{% extends "base.html" %}
+
+{% block title %}My Profile | AI Research Portal{% endblock %}
+
 {% block content %}
 
-<h2>My Profile</h2>
+<style>
+    .profile-header {
+        background: linear-gradient(120deg, #173b70, #2563eb);
+        padding: 30px;
+        border-radius: 15px;
+        color: white;
+        margin-bottom: 25px;
+    }
 
-{% if user.image_filename %}
-    <img src="{{ url_for('static', filename='uploads/' + user.image_filename) }}"
-         width="120" height="120" alt="Profile Picture">
-{% else %}
-    <p>No profile picture uploaded yet.</p>
-{% endif %}
+    .profile-header h2 {
+        color: white;
+        margin: 0 0 8px;
+    }
 
-<h3>{{ user.display_name }}</h3>
-<p>{{ user.email }}</p>
-<p>Role: {{ user.role }}</p>
+    .profile-header p {
+        color: #e1ebff;
+        margin: 0;
+    }
 
-<form method="POST" enctype="multipart/form-data">
-    <div>
-        <label>Display Name</label><br>
-        <input type="text" name="display_name"
-               value="{{ user.display_name }}" required>
-    </div>
+    .profile-layout {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 20px;
+        align-items: start;
+    }
 
-    <br>
+    .profile-card,
+    .profile-form-card {
+        background: white;
+        border: 1px solid #e5eaf2;
+        border-radius: 14px;
+        padding: 25px;
+    }
 
-    <div>
-        <label>Profile Picture (JPG, JPEG, PNG)</label><br>
-        <input type="file" name="profile_image"
-               accept=".jpg,.jpeg,.png">
-    </div>
+    .profile-card {
+        text-align: center;
+    }
 
-    <br>
-    <button type="submit">Update Profile</button>
-</form>
+    .profile-image,
+    .profile-placeholder {
+        width: 125px;
+        height: 125px;
+        border-radius: 50%;
+        margin: 5px auto 18px;
+    }
+
+    .profile-image {
+        object-fit: cover;
+    }
+
+    .profile-placeholder {
+        background: #edf4ff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 45px;
+    }
+
+    .profile-name {
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    .profile-role {
+        display: inline-block;
+        background: #eff6ff;
+        color: #1d4ed8;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+    }
+
+    .profile-email {
+        color: #64748b;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+
+    .profile-form-card h3 {
+        margin-top: 0;
+    }
+
+    .profile-form label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 7px;
+    }
+
+    .profile-form input[type="text"],
+    .profile-form input[type="file"] {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 11px;
+        border: 1px solid #d7dfeb;
+        border-radius: 8px;
+        margin-bottom: 18px;
+    }
+
+    .profile-form input[type="submit"] {
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 12px 20px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    @media (max-width: 700px) {
+        .profile-layout {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div class="profile-header">
+    <h2>My Profile</h2>
+    <p>Manage your account information and profile picture.</p>
+</div>
+
+<div class="profile-layout">
+
+    <section class="profile-card">
+
+        {% if user.image_filename %}
+            <img
+                class="profile-image"
+                src="{{ url_for('static', filename='uploads/' ~ user.image_filename) }}"
+                alt="Profile picture">
+        {% else %}
+            <div class="profile-placeholder">👤</div>
+        {% endif %}
+
+        <div class="profile-name">{{ user.display_name }}</div>
+
+        <p>
+            <span class="profile-role">{{ user.role }}</span>
+        </p>
+
+        <p class="profile-email">{{ user.email }}</p>
+
+    </section>
+
+    <section class="profile-form-card">
+
+        <h3>Edit Profile Information</h3>
+
+        <form method="POST"
+              enctype="multipart/form-data"
+              class="profile-form">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <label for="display_name">Display Name</label>
+
+            <input
+                type="text"
+                id="display_name"
+                name="display_name"
+                value="{{ user.display_name }}"
+                maxlength="100"
+                required>
+
+            <label for="profile_image">Profile Picture</label>
+
+            <input
+                type="file"
+                id="profile_image"
+                name="profile_image"
+                accept=".jpg,.jpeg,.png">
+
+            <input type="submit" value="Save Changes">
+
+        </form>
+
+    </section>
+
+</div>
 
 {% endblock %}

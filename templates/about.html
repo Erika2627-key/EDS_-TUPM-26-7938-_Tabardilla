@@ -1,54 +1,214 @@
 
 {% extends "base.html" %}
+
+{% block title %}Methodology | AI Research Portal{% endblock %}
+
 {% block content %}
 
-<h2>About the Research</h2>
+<style>
+    .about-hero {
+        background: linear-gradient(120deg, #173b70, #2563eb);
+        padding: 35px;
+        border-radius: 15px;
+        color: white;
+        margin-bottom: 25px;
+    }
 
-<p>
-    This project, titled <strong>AIP-04: Token Generation Decay</strong>,
-    examines language model inference performance using recorded
-    benchmark measurements.
-</p>
+    .about-hero h2 {
+        color: white;
+        margin: 0 0 10px;
+    }
 
-<h3>Research Objectives</h3>
-<ul>
-    <li>Analyze decoding speed across different workloads and hardware.</li>
-    <li>Examine prefill speed and Time to First Token.</li>
-    <li>Explore the relationship between output length and decoding speed.</li>
-    <li>Present results through statistical analysis and visualizations.</li>
-</ul>
+    .about-hero p {
+        color: #e1ebff;
+        margin: 0;
+        max-width: 750px;
+    }
 
-<h3>Dataset</h3>
-<p>
-    The study uses the LLM Speed Runs 2026 dataset containing
-    803 cleaned records.
-</p>
+    .about-section {
+        background: white;
+        border: 1px solid #e5eaf2;
+        border-radius: 13px;
+        padding: 24px;
+        margin-bottom: 18px;
+        box-shadow: 0 4px 14px rgba(30,55,90,0.04);
+    }
 
-<h3>Methodology</h3>
-<ol>
-    <li>Load the original CSV dataset.</li>
-    <li>Inspect and clean missing or invalid values.</li>
-    <li>Standardize the data for analysis.</li>
-    <li>Calculate descriptive statistics using Pandas and NumPy.</li>
-    <li>Group and compare performance measurements.</li>
-    <li>Create static graphs and interactive animations.</li>
-    <li>Present the findings through the Flask dashboard.</li>
-</ol>
+    .about-section h3 {
+        color: #1e40af;
+        margin-top: 0;
+    }
 
-<h3>Tools and Technologies</h3>
-<ul>
-    <li>Python</li>
-    <li>Flask and Jinja2</li>
-    <li>Pandas and NumPy</li>
-    <li>Matplotlib and Plotly</li>
-    <li>SQLite</li>
-</ul>
+    .about-section p,
+    .about-section li {
+        color: #475569;
+        line-height: 1.7;
+        font-size: 14px;
+    }
 
-<h3>Research Limitation</h3>
-<p>
-    The dataset contains aggregate performance measurements,
-    not individual token timestamps. Therefore, token-by-token
-    generation decay cannot be directly measured using this dataset.
-</p>
+    .method-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 15px;
+        padding: 0;
+        list-style: none;
+    }
+
+    .method-item {
+        background: #f8fafc;
+        border: 1px solid #e5eaf2;
+        border-radius: 10px;
+        padding: 18px;
+    }
+
+    .method-item strong {
+        display: block;
+        color: #1e40af;
+        margin-bottom: 8px;
+    }
+
+    .scope-note {
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        padding: 18px;
+        border-radius: 10px;
+    }
+
+    .scope-note p {
+        margin-bottom: 0;
+    }
+</style>
+
+<div class="about-hero">
+    <h2>About the Research</h2>
+    <p>
+        Learn about the objectives, dataset, tools, and methodology
+        behind the AIP-04 AI model performance research project.
+    </p>
+</div>
+
+<section class="about-section">
+    <h3>Project Title</h3>
+
+    <p>
+        <strong>
+            Statistical Analysis and Visualization of Large Language
+            Model Inference Performance Using Python and Flask
+        </strong>
+    </p>
+
+    <p>
+        This project develops a web-based research application that
+        processes, analyzes, and visualizes performance measurements
+        from large language model inference workloads.
+    </p>
+</section>
+
+<section class="about-section">
+    <h3>Research Objectives</h3>
+
+    <ol>
+        <li>Prepare and clean the selected AI performance dataset.</li>
+        <li>Calculate descriptive statistics using Python.</li>
+        <li>Compare performance across workload and hardware categories.</li>
+        <li>Create static graphs and interactive data animations.</li>
+        <li>Present the analysis through a Flask web application.</li>
+    </ol>
+</section>
+
+<section class="about-section">
+    <h3>Dataset Description</h3>
+
+    <p>
+        The research uses the
+        <strong>llm-speed-runs-2026-11-06.csv</strong> dataset,
+        containing 803 original records of large language model
+        inference performance.
+    </p>
+
+    <p>Selected variables include:</p>
+
+    <ul>
+        <li><strong>Model:</strong> The language model used in a run.</li>
+        <li><strong>Hardware:</strong> The hardware associated with the run.</li>
+        <li><strong>Workload:</strong> The workload category.</li>
+        <li><strong>Decode TPS:</strong> Decode throughput in tokens per second.</li>
+        <li><strong>Prefill TPS:</strong> Prefill throughput in tokens per second.</li>
+        <li><strong>TTFT:</strong> Time to first token, measured in milliseconds.</li>
+        <li><strong>Output Tokens:</strong> Number of generated output tokens.</li>
+    </ul>
+</section>
+
+<section class="about-section">
+    <h3>Research Methodology</h3>
+
+    <p>
+        The project follows a structured data-processing and analysis
+        workflow:
+    </p>
+
+    <ul class="method-list">
+
+        <li class="method-item">
+            <strong>01 — Data Loading</strong>
+            <p>Load the original CSV dataset using Pandas.</p>
+        </li>
+
+        <li class="method-item">
+            <strong>02 — Data Cleaning</strong>
+            <p>Standardize values, handle missing categorical data, and filter invalid records.</p>
+        </li>
+
+        <li class="method-item">
+            <strong>03 — Statistical Analysis</strong>
+            <p>Calculate count, mean, median, standard deviation, and variance.</p>
+        </li>
+
+        <li class="method-item">
+            <strong>04 — Group Comparison</strong>
+            <p>Compare recorded performance across workloads and hardware categories.</p>
+        </li>
+
+        <li class="method-item">
+            <strong>05 — Visualization</strong>
+            <p>Generate static graphs and interactive animations.</p>
+        </li>
+
+        <li class="method-item">
+            <strong>06 — Web Presentation</strong>
+            <p>Display the processed results through the Flask research dashboard.</p>
+        </li>
+
+    </ul>
+</section>
+
+<section class="about-section">
+    <h3>Tools and Technologies</h3>
+
+    <ul>
+        <li><strong>Python:</strong> Main programming language.</li>
+        <li><strong>Pandas:</strong> Dataset processing and manipulation.</li>
+        <li><strong>NumPy:</strong> Numerical and statistical calculations.</li>
+        <li><strong>Matplotlib:</strong> Static data visualization.</li>
+        <li><strong>Plotly:</strong> Interactive data animations.</li>
+        <li><strong>Flask:</strong> Web application framework.</li>
+        <li><strong>SQLite:</strong> Application database.</li>
+        <li><strong>HTML and CSS:</strong> Website structure and design.</li>
+    </ul>
+</section>
+
+<section class="about-section">
+    <h3>Scope and Limitations</h3>
+
+    <div class="scope-note">
+        <p>
+            The dataset contains aggregate inference measurements
+            rather than individual token-position timestamps.
+            Consequently, this project analyzes overall inference
+            performance and workload comparisons. It does not directly
+            measure token-by-token generation decay.
+        </p>
+    </div>
+</section>
 
 {% endblock %}

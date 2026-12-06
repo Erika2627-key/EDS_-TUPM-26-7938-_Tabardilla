@@ -1,11 +1,281 @@
 
-{% extends 'base.html' %}
+
+{% extends "base.html" %}
+
+{% block title %}Home | AI Research Portal{% endblock %}
 
 {% block content %}
-<h2>Welcome to the Home Page!</h2>
-<p>This is a simple Flask web application.</p>
-{% endblock %}
 
-{% if current_user.is_authenticated %}
-    <p>Welcome, {{ current_user.email }}</p>
-{% endif %}
+<style>
+    .hero {
+        background: linear-gradient(120deg, #173b70, #2563eb);
+        color: white;
+        padding: 55px 45px;
+        border-radius: 18px;
+        margin-bottom: 30px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero h2 {
+        color: white;
+        font-size: 36px;
+        max-width: 700px;
+        line-height: 1.25;
+        margin-bottom: 17px;
+    }
+
+    .hero p {
+        color: #e1ebff;
+        max-width: 680px;
+        font-size: 16px;
+        margin-bottom: 25px;
+    }
+
+    .hero-tag {
+        display: inline-block;
+        background: rgba(255,255,255,0.16);
+        color: white;
+        padding: 7px 13px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 18px;
+    }
+
+    .hero-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .hero-buttons a {
+        display: inline-block;
+        padding: 12px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .hero-primary {
+        background: white;
+        color: #1d4ed8 !important;
+    }
+
+    .hero-secondary {
+        border: 1px solid rgba(255,255,255,0.6);
+        color: white !important;
+    }
+
+    .section-heading {
+        margin: 32px 0 18px;
+    }
+
+    .section-heading p {
+        margin-top: 6px;
+    }
+
+    .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 18px;
+    }
+
+    .feature-card {
+        background: white;
+        border: 1px solid #e5eaf2;
+        padding: 23px;
+        border-radius: 13px;
+        box-shadow: 0 4px 14px rgba(30,55,90,0.04);
+    }
+
+    .feature-icon {
+        width: 45px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #edf4ff;
+        color: #2563eb;
+        border-radius: 11px;
+        font-size: 22px;
+        margin-bottom: 16px;
+    }
+
+    .feature-card h3 {
+        margin: 0 0 9px;
+        font-size: 17px;
+    }
+
+    .feature-card p {
+        font-size: 14px;
+    }
+
+    .research-note {
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        border-radius: 12px;
+        padding: 20px;
+        margin-top: 28px;
+    }
+
+    .research-note h3 {
+        margin-top: 0;
+        color: #1e40af;
+    }
+
+    .research-note p {
+        font-size: 14px;
+        color: #385477;
+    }
+
+    @media (max-width: 600px) {
+        .hero {
+            padding: 35px 23px;
+        }
+
+        .hero h2 {
+            font-size: 27px;
+        }
+    }
+</style>
+
+<section class="hero">
+
+    <span class="hero-tag">COMPUTER PROGRAMMING 1 • FINAL PROJECT</span>
+
+    <h2>Understanding AI Model Performance Through Data</h2>
+
+    <p>
+        Welcome to the AIP-04 Research Portal. Explore statistical
+        analysis, data visualizations, and interactive presentations
+        of large language model inference performance.
+    </p>
+
+    <div class="hero-buttons">
+
+        {% if current_user.is_authenticated %}
+
+            <a href="{{ url_for('dashboard') }}"
+               class="hero-primary">
+                Explore Dashboard →
+            </a>
+
+            <a href="{{ url_for('about') }}"
+               class="hero-secondary">
+                View Methodology
+            </a>
+
+        {% else %}
+
+            <a href="{{ url_for('login') }}"
+               class="hero-primary">
+                Sign In →
+            </a>
+
+            <a href="{{ url_for('register') }}"
+               class="hero-secondary">
+                Create Account
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+<div class="section-heading">
+    <h2>Project Overview</h2>
+    <p>
+        An integrated research application for exploring AI inference
+        performance through Python-based data processing.
+    </p>
+</div>
+
+<section class="feature-grid">
+
+    <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Statistical Analysis</h3>
+        <p>
+            Examine performance measurements using descriptive
+            statistics, including mean, median, standard deviation,
+            and variance.
+        </p>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">🧹</div>
+        <h3>Data Processing</h3>
+        <p>
+            Load, standardize, filter, and clean dataset records
+            through a structured Python processing pipeline.
+        </p>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">📈</div>
+        <h3>Data Visualization</h3>
+        <p>
+            Present performance comparisons through static graphs
+            and interactive data animations.
+        </p>
+    </div>
+
+    <div class="feature-card">
+        <div class="feature-icon">🔐</div>
+        <h3>Secure Web Application</h3>
+        <p>
+            Access the research dashboard through an account-based
+            system with authentication and protected pages.
+        </p>
+    </div>
+
+</section>
+
+<div class="section-heading">
+    <h2>Research Objectives</h2>
+</div>
+
+<div class="card">
+
+    <ol>
+        <li>
+            Prepare and clean the selected AI model performance dataset.
+        </li>
+
+        <li>
+            Calculate descriptive statistics for selected performance
+            measurements.
+        </li>
+
+        <li>
+            Compare performance across available workload and hardware
+            categories.
+        </li>
+
+        <li>
+            Present the results through graphs, animations, and a
+            Flask-based research dashboard.
+        </li>
+    </ol>
+
+</div>
+
+<div class="research-note">
+
+    <h3>Research Scope and Limitation</h3>
+
+    <p>
+        The current dataset contains aggregate inference performance
+        measurements, including decode throughput, prefill throughput,
+        and time to first token. It does not contain individual
+        token-position timestamps. Therefore, the current analysis
+        focuses on aggregate performance comparisons rather than
+        direct token-by-token generation decay measurements.
+    </p>
+
+</div>
+
+{% endblock %}

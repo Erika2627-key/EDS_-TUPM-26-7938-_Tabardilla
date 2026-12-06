@@ -1,58 +1,148 @@
 
-{% extends 'base.html' %}
+{% extends "base.html" %}
+
+{% block title %}Students | AI Research Portal{% endblock %}
+
 {% block content %}
 
-<h2>Student Management</h2>
+<style>
+    .students-header {
+        background: linear-gradient(120deg, #173b70, #2563eb);
+        color: white;
+        padding: 30px;
+        border-radius: 15px;
+        margin-bottom: 25px;
+    }
 
-{% if current_user.role == 'admin' %}
-<h3>Add Student</h3>
+    .students-header h2 {
+        color: white;
+        margin: 0 0 8px;
+    }
 
-<form method="POST" action="{{ url_for('add_student') }}">
-    <input type="text" name="name" placeholder="Full Name" required>
-    <input type="email" name="email" placeholder="Email" required>
-    <button type="submit">Add Student</button>
-</form>
-{% else %}
-<p>You have view-only access.</p>
-{% endif %}
+    .students-header p {
+        color: #e1ebff;
+        margin: 0;
+    }
 
-<hr>
+    .students-card {
+        background: white;
+        border: 1px solid #e5eaf2;
+        border-radius: 13px;
+        padding: 24px;
+        box-shadow: 0 4px 14px rgba(30,55,90,0.04);
+    }
 
-<h3>Student Records</h3>
+    .students-card h3 {
+        margin-top: 0;
+    }
 
-{% if students %}
-<table border="1" cellpadding="8">
-    <tr>
-        <th>ID</th>
-        <th>Full Name</th>
-        <th>Email</th>
-        {% if current_user.role == 'admin' %}
-        <th>Action</th>
-        {% endif %}
-    </tr>
+    .students-table-wrapper {
+        overflow-x: auto;
+    }
 
-    {% for student in students %}
-    <tr>
-        <td>{{ student.id }}</td>
-        <td>{{ student.full_name }}</td>
-        <td>{{ student.email }}</td>
+    .students-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 450px;
+    }
 
-        {% if current_user.role == 'admin' %}
-        <td>
-            <a href="{{ url_for('delete_student', id=student.id) }}"
-               onclick="return confirm('Delete this student?')">
-                Delete
-            </a>
-        </td>
-        {% endif %}
-    </tr>
-    {% endfor %}
-</table>
-{% else %}
-<p>No student records found.</p>
-{% endif %}
+    .students-table th {
+        background: #f1f5f9;
+        color: #334155;
+        text-align: left;
+        padding: 14px;
+        font-size: 13px;
+    }
 
-<br>
-<a href="{{ url_for('profile') }}">My Profile</a>
+    .students-table td {
+        padding: 14px;
+        border-bottom: 1px solid #e5eaf2;
+        font-size: 14px;
+    }
+
+    .students-table tr:hover {
+        background: #f8fafc;
+    }
+
+    .students-note {
+        margin-top: 20px;
+        padding: 16px;
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        border-radius: 10px;
+        color: #385477;
+        font-size: 14px;
+    }
+
+    .profile-link {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 11px 18px;
+        background: #2563eb;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .profile-link:hover {
+        background: #1d4ed8;
+    }
+</style>
+
+<div class="students-header">
+    <h2>Students</h2>
+    <p>View the student records available in the application.</p>
+</div>
+
+<div class="students-card">
+
+    <h3>Student Records</h3>
+
+    <p>
+        This section displays the student information stored
+        in the application database.
+    </p>
+
+    <div class="students-table-wrapper">
+
+        <table class="students-table">
+
+            <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Full Name</th>
+                    <th>Email Address</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td>{{ student.id }}</td>
+                    <td>{{ student.full_name }}</td>
+                    <td>{{ student.email }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="3">No student records found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="students-note">
+        Student records are retrieved from the application's database.
+    </div>
+
+    <a href="{{ url_for('profile') }}" class="profile-link">
+        My Profile →
+    </a>
+
+</div>
 
 {% endblock %}
